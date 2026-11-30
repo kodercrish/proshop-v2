@@ -20,7 +20,7 @@ test.describe('Login Form – Negative & Edge Cases', () => {
 
   test('TC-NEG-01: Login with empty email and password shows error', async ({ page }) => {
     await page.goto(`${BASE_URL}/login`);
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     // The browser's native HTML5 validation should prevent submission
     // since input type="email" is required by the browser
     const emailInput = page.locator('#email');
@@ -32,7 +32,7 @@ test.describe('Login Form – Negative & Edge Cases', () => {
     await page.goto(`${BASE_URL}/login`);
     await page.fill('#email', 'admin@email.com');
     await page.fill('#password', 'wrongpassword');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     // The app shows a react-toastify error with "Invalid email or password"
     const toast = page.locator('.Toastify__toast--error');
     await expect(toast).toBeVisible({ timeout: 10000 });
@@ -43,7 +43,7 @@ test.describe('Login Form – Negative & Edge Cases', () => {
     await page.goto(`${BASE_URL}/login`);
     await page.fill('#email', 'nonexistent@email.com');
     await page.fill('#password', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     const toast = page.locator('.Toastify__toast--error');
     await expect(toast).toBeVisible({ timeout: 10000 });
     await expect(toast).toContainText('Invalid email or password');
@@ -53,7 +53,7 @@ test.describe('Login Form – Negative & Edge Cases', () => {
     await page.goto(`${BASE_URL}/login`);
     await page.fill('#email', 'not-an-email');
     await page.fill('#password', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     const emailInput = page.locator('#email');
     const isInvalid = await emailInput.evaluate(el => !el.validity.valid);
     expect(isInvalid).toBeTruthy();
@@ -63,7 +63,7 @@ test.describe('Login Form – Negative & Edge Cases', () => {
     await page.goto(`${BASE_URL}/login`);
     await page.fill('#email', "admin@email.com' OR '1'='1");
     await page.fill('#password', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     // Browser validation blocks invalid email format, OR if it goes through,
     // the backend should safely reject it
     const emailInput = page.locator('#email');
@@ -88,7 +88,7 @@ test.describe('Registration Form – Negative & Edge Cases', () => {
     await page.fill('#email', 'mismatch@email.com');
     await page.fill('#password', 'password1');
     await page.fill('#confirmPassword', 'password2');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     const toast = page.locator('.Toastify__toast--error');
     await expect(toast).toBeVisible({ timeout: 10000 });
     await expect(toast).toContainText('Passwords do not match');
@@ -100,7 +100,7 @@ test.describe('Registration Form – Negative & Edge Cases', () => {
     await page.fill('#email', 'admin@email.com');
     await page.fill('#password', '123456');
     await page.fill('#confirmPassword', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     const toast = page.locator('.Toastify__toast--error');
     await expect(toast).toBeVisible({ timeout: 10000 });
     await expect(toast).toContainText('User already exists');
@@ -112,7 +112,7 @@ test.describe('Registration Form – Negative & Edge Cases', () => {
     await page.fill('#email', 'emptyname@email.com');
     await page.fill('#password', '123456');
     await page.fill('#confirmPassword', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     // The form should either show validation or the backend rejects empty name
     // User stays on register page
     await page.waitForTimeout(2000);
@@ -125,7 +125,7 @@ test.describe('Registration Form – Negative & Edge Cases', () => {
     // Leave email empty
     await page.fill('#password', '123456');
     await page.fill('#confirmPassword', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     const emailInput = page.locator('#email');
     const isInvalid = await emailInput.evaluate(el => !el.validity.valid);
     expect(isInvalid).toBeTruthy();
@@ -137,7 +137,7 @@ test.describe('Registration Form – Negative & Edge Cases', () => {
     await page.fill('#email', 'bademail');
     await page.fill('#password', '123456');
     await page.fill('#confirmPassword', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
     const emailInput = page.locator('#email');
     const isInvalid = await emailInput.evaluate(el => !el.validity.valid);
     expect(isInvalid).toBeTruthy();

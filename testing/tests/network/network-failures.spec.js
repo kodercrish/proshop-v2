@@ -101,7 +101,7 @@ test.describe('Network Failure – Login', () => {
     await page.goto(`${BASE_URL}/login`);
     await page.fill('#email', 'admin@email.com');
     await page.fill('#password', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
 
     // Toast error should appear
     const toast = page.locator('.Toastify__toast--error');
@@ -116,7 +116,7 @@ test.describe('Network Failure – Login', () => {
     await page.goto(`${BASE_URL}/login`);
     await page.fill('#email', 'admin@email.com');
     await page.fill('#password', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
 
     // Should show an error, page should not crash
     await page.waitForTimeout(3000);
@@ -149,7 +149,7 @@ test.describe('Network Failure – Registration', () => {
     await page.fill('#email', 'netfail@email.com');
     await page.fill('#password', '123456');
     await page.fill('#confirmPassword', '123456');
-    await page.click('button[type="submit"]');
+    await page.click('main button[type="submit"]');
 
     const toast = page.locator('.Toastify__toast--error');
     await expect(toast).toBeVisible({ timeout: 10000 });
@@ -177,7 +177,7 @@ test.describe('Network Failure – Top Products Carousel', () => {
     const body = page.locator('body');
     await expect(body).toBeVisible();
     // Page should not be completely broken
-    const header = page.locator('header, nav');
+    const header = page.locator('header');
     await expect(header).toBeVisible();
   });
 });

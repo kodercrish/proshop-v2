@@ -29,9 +29,3 @@ uploads/*jpg
 
 # API tests
 http
-
-# Playwright test artifacts & reports
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
